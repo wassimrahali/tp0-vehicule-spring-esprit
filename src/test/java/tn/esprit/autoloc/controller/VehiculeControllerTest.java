@@ -15,6 +15,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -48,5 +49,21 @@ class VehiculeControllerTest {
                 .andExpect(jsonPath("$.agenceId").value(2))
                 .andExpect(jsonPath("$.equipementIds[0]").value(4))
                 .andExpect(jsonPath("$.agence").doesNotExist());
+    }
+
+    @Test
+    void getVehiclesByMaintenanceSupportsJpqlAndSqlRoutes() throws Exception {
+        when(vehiculeService.findByMaintenance(12L)).thenReturn(List.of());
+        when(vehiculeService.findByMaintenanceSql(12L)).thenReturn(List.of());
+
+        mockMvc.perform(get("/api/vehicules/maintenance/12"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+        mockMvc.perform(get("/api/vehicules/maintenance/12/sql"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray());
+
+        verify(vehiculeService).findByMaintenance(12L);
+        verify(vehiculeService).findByMaintenanceSql(12L);
     }
 }

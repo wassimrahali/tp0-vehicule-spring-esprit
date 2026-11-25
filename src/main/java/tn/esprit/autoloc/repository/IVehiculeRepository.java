@@ -5,8 +5,6 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import jakarta.persistence.LockModeType;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
 import tn.esprit.autoloc.domain.Vehicule;
 import java.util.List;
 
@@ -16,7 +14,17 @@ public interface IVehiculeRepository extends JpaRepository<Vehicule, Long> {
     boolean existsByImmatriculationAndIdVehiculeNot(String immatriculation, Long idVehicule);
     List<Vehicule> findByEquipements_IdEquipement(Long equipementId);
     List<Vehicule> findByReservations_Contrat_IdContrat(Long contratId);
-    List<Vehicule> findByMaintenances_IdMaintenance(Long maintenanceId);
+
+    @Query("select v from Vehicule v join v.maintenances m where m.idMaintenance = :maintenanceId")
+    List<Vehicule> findByMaintenanceIdJpql(@Param("maintenanceId") Long maintenanceId);
+
+    @Query(value = """
+            select v.*
+            from vehicule v
+            join maintenance m on m.vehicule_id_vehicule = v.id_vehicule
+            where m.id_maintenance = :maintenanceId
+            """, nativeQuery = true)
+    List<Vehicule> findByMaintenanceIdSql(@Param("maintenanceId") Long maintenanceId);
 
     @Query("select e.idEquipement from Vehicule v join v.equipements e where v.idVehicule = :id")
     List<Long> findEquipementIds(@Param("id") Long vehiculeId);

@@ -57,6 +57,11 @@ public class VehiculeController {
         return service.findByMaintenance(maintenanceId);
     }
 
+    @GetMapping("/maintenance/{maintenanceId}/sql")
+    public List<VehiculeDTO> parMaintenanceSql(@PathVariable Long maintenanceId) {
+        return service.findByMaintenanceSql(maintenanceId);
+    }
+
     @PostMapping("/{id}/reservations")
     @ResponseStatus(HttpStatus.CREATED)
     public ReservationDTO reserver(@PathVariable Long id, @Valid @RequestBody ReservationDTO dto) {
