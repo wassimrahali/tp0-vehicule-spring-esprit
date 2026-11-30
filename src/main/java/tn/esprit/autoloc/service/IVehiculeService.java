@@ -29,6 +29,8 @@ public interface IVehiculeService {
 
     List<VehiculeDTO> findByMaintenance(Long maintenanceId);
 
+    List<VehiculeDTO> findByMaintenanceSql(Long maintenanceId);
+
     List<EquipementDTO> findEquipements(Long vehiculeId);
 
     void ajouterEquipement(Long vehiculeId, Long equipementId);

@@ -140,7 +140,16 @@ public class VehiculeServiceImpl implements IVehiculeService {
         if (!maintenanceRepository.existsById(maintenanceId)) {
             throw new ResourceNotFoundException("Maintenance", maintenanceId);
         }
-        return vehiculeRepository.findByMaintenances_IdMaintenance(maintenanceId).stream()
+        return vehiculeRepository.findByMaintenanceIdJpql(maintenanceId).stream()
+                .map(mapper::toDto).toList();
+    }
+
+    @Override
+    public List<VehiculeDTO> findByMaintenanceSql(Long maintenanceId) {
+        if (!maintenanceRepository.existsById(maintenanceId)) {
+            throw new ResourceNotFoundException("Maintenance", maintenanceId);
+        }
+        return vehiculeRepository.findByMaintenanceIdSql(maintenanceId).stream()
                 .map(mapper::toDto).toList();
     }
 
